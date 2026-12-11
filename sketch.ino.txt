@@ -1,0 +1,44 @@
+
+#define MOISTURE_PIN A0
+#define LED_PIN 13
+
+int moistureRaw;
+int threshold = 500;
+
+void setup() {
+  Serial.begin(9600);
+
+  pinMode(MOISTURE_PIN, INPUT);
+  pinMode(LED_PIN, OUTPUT);
+
+  Serial.println("FIELDSENSE - SOIL MONITORING");
+}
+
+void loop() {
+
+  // Read simulated soil moisture
+  moistureRaw = analogRead(MOISTURE_PIN);
+
+  Serial.print("Sensor Reading: ");
+  Serial.println(moistureRaw);
+
+  // Control LED based on sensor reading
+  if (moistureRaw > threshold) {
+
+    digitalWrite(LED_PIN, HIGH);
+    Serial.println("SOIL DRY - LED ON");
+
+  }
+  else {
+
+    digitalWrite(LED_PIN, LOW);
+    Serial.println("SOIL MOIST - LED OFF");
+
+  }
+
+  Serial.println("-------------------------");
+
+  // Read sensor every 2 seconds
+  delay(2000);
+}
+
